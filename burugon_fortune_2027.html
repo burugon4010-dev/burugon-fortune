@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#160d25">
+<meta name="description" content="2027年ぶるごんの勝手に占い。星座・血液型・性別で96通りの運命を占う無料の怪しい占い館。">
+<title>2027年 ぶるごんの勝手に占い</title>
+<style>
+:root{color-scheme:dark;--gold:#f5d47a;--purple:#c8a4df}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#48205f 0%,#160d25 48%,#08060e 100%);color:#fff;font-family:Georgia,"Yu Mincho",serif;min-height:100vh}
+main{max-width:680px;margin:auto;padding:20px 15px 40px}.hero{text-align:center;padding:12px 0 24px}.eyebrow{font-size:11px;letter-spacing:.3em;color:var(--gold)}h1{font-size:clamp(24px,6vw,34px);color:var(--gold);margin:12px 0}.sub{font-size:13px;color:#d8c6e7}
+.orb{width:112px;height:112px;margin:18px auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0%,#d9c9ff 4%,#8860b8 20%,#24113d 65%,#080611 100%);box-shadow:0 0 22px #c6a2ff,0 0 55px #8c4acb,inset -10px -12px 22px #000}
+.panel{background:linear-gradient(145deg,#25152fee,#100b18f5);border:1px solid #8c6a9d;border-radius:18px;padding:17px;box-shadow:0 8px 30px #0008;margin:14px 0}
+.gold{color:var(--gold)}label{display:block;font-size:14px;margin-top:13px}select,input{width:100%;background:#160f20;color:#fff;border:1px solid #8e6da0;border-radius:10px;padding:13px;margin-top:6px;font-size:16px}
+button{cursor:pointer;font-size:15px}.mainbtn{width:100%;padding:15px;border:0;border-radius:12px;background:linear-gradient(100deg,#9d6b28,#f2d27c,#9d6b28);color:#1c1020;font-weight:bold;letter-spacing:2px;margin-top:20px}
+.secondary{width:100%;padding:13px;border-radius:12px;background:transparent;border:1px solid #a985bd;color:#eee;margin-top:10px}
+.resultbox{border:1px solid #d0a65d;border-radius:16px;padding:20px;background:linear-gradient(150deg,#34203d,#100b18);text-align:center}
+.rank{font-size:68px;font-weight:bold;line-height:1;color:var(--gold);text-shadow:0 0 18px #e9b84c}.rank.bad{color:#b9a6c9}
+.tag{display:inline-block;border:1px solid #a985bd;border-radius:20px;padding:5px 10px;font-size:11px;color:#e5d1f4}
+.resulttext{text-align:left;border-top:1px solid #ffffff30;margin-top:18px;padding-top:15px;line-height:1.7}
+.entry{display:flex;gap:10px;align-items:center;border-bottom:1px solid #ffffff18;padding:10px 2px;font-size:13px}.entry b{color:var(--gold);min-width:40px}.entry small{color:#c6b4d0;line-height:1.5}
+.hidden{display:none!important}.overlay{position:fixed;inset:0;background:#05030bf2;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+.sigil{width:160px;height:160px;border:2px solid #d8b5ff;border-radius:50%;display:grid;place-items:center;position:relative;box-shadow:0 0 20px #c18bff,inset 0 0 20px #9a5bd8;animation:spin 8s linear infinite}
+.sigil:before,.sigil:after{content:"";position:absolute;inset:13px;border:1px solid #e8d4ff;border-radius:50%;transform:rotate(45deg)}.sigil:after{transform:rotate(90deg);border-radius:10px}
+@keyframes spin{to{transform:rotate(360deg)}}.count{font-size:64px;color:var(--gold);text-shadow:0 0 24px #d8a4ff;margin-top:16px}
+footer{text-align:center;color:#bda9ca;font-size:11px;line-height:1.7;margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<div class="eyebrow">THE GREAT BURUGON ORACLE</div>
+<h1>2027年 ぶるごんの勝手に占い</h1>
+<div class="sub">信じるか信じないかは、パンツ次第。</div>
+<div class="orb" aria-hidden="true"></div>
+<div class="sub">水晶玉があなたの運命を待っています……</div>
+</header>
+<section class="panel" id="entryForm">
+<div class="gold" style="text-align:center;font-weight:bold">◆ 運命の情報を入力せよ ◆</div>
+<label for="sign">星座</label><select id="sign"><option value="">星座を選択</option></select>
+<label for="blood">血液型</label><select id="blood"><option value="">血液型を選択</option><option>A型</option><option>B型</option><option>O型</option><option>AB型</option></select>
+<label for="gender">性別</label><select id="gender"><option value="">性別を選択</option><option>男性</option><option>女性</option></select>
+<button class="mainbtn" id="cast">運命を占う</button>
+<div class="sub" style="text-align:center;margin-top:12px">全96通り・順位固定式の怪しい占い</div>
+</section>
+<section id="result" class="hidden">
+<div class="resultbox">
+<div class="tag">2027年 あなたの運命</div>
+<div class="rank" id="resultRank">--</div><div class="gold">位</div>
+<div id="resultIdentity" class="sub" style="margin-top:12px"></div>
+<div id="rankMessage" class="gold" style="margin-top:10px"></div>
+<div class="resulttext"><div class="gold"><b>◆ 神のお告げ</b></div><div id="fortune" style="font-size:18px;margin-top:7px"></div><div class="gold" style="margin-top:18px"><b>◆ ラッキーアイテム</b></div><div id="lucky" style="margin-top:7px"></div></div>
+</div>
+<button class="mainbtn" id="share">この運命を世に知らしめる</button>
+<button class="secondary" id="again">もう一度占い直す</button>
+</section>
+<section class="panel">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b class="gold">◆ 全96位・運命ランキング</b><span class="tag">順位固定</span></div>
+<input id="filter" placeholder="星座・血液型・性別で検索" aria-label="ランキング検索">
+<div id="ranking" style="margin-top:10px"></div>
+</section>
+<footer>BURUGON ORACLE · 2027<br>※娯楽目的の占いです。重要な判断は占いに委ねないでください。</footer>
+</main>
+<div id="ritual" class="overlay hidden"><div class="eyebrow" style="margin-bottom:20px">THE ORACLE IS AWAKENING</div><div class="sigil"><span style="font-size:40px">✧</span></div><div class="gold" style="margin-top:25px;font-size:19px">あなたの運命が明らかになる……</div><div id="count" class="count">3</div><div class="sub">水晶玉に魂を預けてください</div></div>
+<script>
+(()=>{
+const signs=['おひつじ座','おうし座','ふたご座','かに座','しし座','おとめ座','てんびん座','さそり座','いて座','やぎ座','みずがめ座','うお座'];
+const bloods=['A型','B型','O型','AB型'],genders=['男性','女性'];
+const prophecies=[
+['信号がなぜか全部青になる。急ぐと赤になるので、堂々と歩け。','青色のパンツ'],
+['冷蔵庫を開けるたびに小さな幸せがある。中身は昨日と同じ。','プリン'],
+['財布の中で小銭が会議を始める。議長は500円玉。','小銭入れ'],
+['探し物が見つかる。ただし探していた理由を忘れる。','黄色い靴下'],
+['人から褒められる日。褒め言葉の内容は聞き逃す。','鏡'],
+['なぜかエレベーターがすぐ来る。乗る階を間違えるな。','右ポケットの何か'],
+['いつもより運がいい。だが靴ひもはよくほどける。','予備の靴ひも'],
+['突然いいアイデアが浮かぶ。メモする前に忘れる。','ボールペン'],
+['コンビニで欲しい商品が残っている。買うかは別問題。','温かい飲み物'],
+['誰かと目が合う。相手はたぶん後ろを見ている。','サングラス'],
+['小さな臨時収入の気配。レシートの裏を確認せよ。','レシート'],
+['寝起きが少しだけ良い。二度寝すると通常運転に戻る。','枕カバー'],
+['食べ物運が上昇。最後の一口を落とす可能性あり。','箸'],
+['忘れ物が減る。家を出る前に一度だけ振り返れ。','鍵につける鈴'],
+['急に人気者になる。グループLINEの誤送信に注意。','スマホケース'],
+['買い物で得をする。送料で帳消しになる暗示。','エコバッグ'],
+['風が味方する。向かい風の日は家で待機せよ。','うちわ'],
+['会話が弾む。オチを先に言うと運気が逃げる。','赤いタオル'],
+['お金が逃げにくい年。財布を開ける回数を減らせ。','小さな貯金箱'],
+['いつもの道に発見がある。工事中なら引き返せ。','地図アプリ'],
+['妙に勘が冴える。天気予報だけは見ておけ。','折りたたみ傘'],
+['おやつ運が強い。最後の一個は譲ると吉。','チョコレート'],
+['洗濯物がよく乾く。靴下片方の失踪は防げない。','洗濯ネット'],
+['待ち時間が短く感じる。時計を見なければ勝ち。','腕時計'],
+['急に昔の友人を思い出す。連絡するなら昼間に。','古い写真'],
+['無駄遣いを回避できる。セールの文字を見ないこと。','電卓'],
+['ちょっとした勝負に強い。じゃんけんは右手で。','右手の手袋'],
+['食事がいつもよりうまい。よく噛むとさらに吉。','お気に入りの皿'],
+['予定が一つ片付く。予定を増やさなければ大勝利。','メモ帳'],
+['探していた情報に出会う。検索ワードは短めに。','虫眼鏡'],
+['笑いの神が降りる。静かな場所では封印せよ。','ハンカチ'],
+['小さなラッキーが続く。大きな期待は棚に置け。','青いボールペン'],
+['人に道を聞かれる。知らないなら正直に言え。','スニーカー'],
+['朝の準備がスムーズ。前夜に準備した場合に限る。','目覚まし時計'],
+['いい買い物ができそう。カートに入れたまま一晩寝ろ。','買い物メモ'],
+['お風呂でひらめく。出た瞬間に忘れないように。','防水メモ'],
+['いつもより声が通る。隣の部屋まで届くので注意。','のど飴'],
+['小さな誤解が解ける。説明は最初から最後まで。','白い紙'],
+['ご飯がおいしく炊ける。水加減だけは守れ。','しゃもじ'],
+['偶然の再会がある。寝ぐせだけは直しておけ。','くし'],
+['運気は普通。普通こそ最強という説が浮上。','普通の靴下'],
+['予定が少しずれる。余裕を持てば問題なし。','予備の充電器'],
+['探し物は足元にある。まず床を見ろ。','スリッパ'],
+['買い物で迷う。迷ったら今日は買わない。','小銭'],
+['雨に降られる気配。傘を持つと降らない。','ビニール傘'],
+['話が長くなる。結論から話すと吉。','砂時計'],
+['お腹がすく。空腹時のネット注文は禁止。','おにぎり'],
+['スマホをよく見る日。充電残量もよく見ろ。','モバイルバッテリー'],
+['靴下の左右が合わない。気づかなければ問題なし。','柄の違う靴下'],
+['少しだけ寝坊する。アラームを二つにせよ。','目覚まし時計'],
+['小銭が足りない。電子マネーの残高を確認せよ。','硬貨'],
+['話しかけるタイミングを逃す。次の機会はある。','ミントタブレット'],
+['信号が赤になりがち。急ぐほど赤になる。','青いパンツ'],
+['冷蔵庫の奥から謎の食材が出る。正体を確かめよ。','ラップ'],
+['買った物を忘れる。袋の中身を帰宅前に確認。','エコバッグ'],
+['充電ケーブルが絡まる。ほどく時間も運命の一部。','結束バンド'],
+['予定を勘違いする。カレンダーを見れば防げる。','手帳'],
+['なぜか小腹がすく。食べすぎには気をつけろ。','ガム'],
+['寝る前に動画を見始める。終わりは自分で決めろ。','スマホスタンド'],
+['洗濯物が一枚だけ乾かない。そいつを責めるな。','ハンガー'],
+['財布を忘れそうになる。玄関でポケットを確認。','財布'],
+['靴ひもがほどける。結び直すたびに徳を積む。','靴ひも'],
+['タイミングが少しずれる。焦らず一呼吸。','深呼吸'],
+['自販機で欲しい物が売り切れ。隣のボタンを見ろ。','水'],
+['会話が微妙に噛み合わない。相づちは慎重に。','イヤホン'],
+['お風呂がぬるい。追い焚きボタンの位置を確認。','入浴剤'],
+['エレベーターが各階に止まる。階段も選択肢。','歩きやすい靴'],
+['買い物袋が重い。買う前に持てる量を考えろ。','リュック'],
+['寝ぐせが強い。帽子に頼る日がある。','帽子'],
+['傘を持つと晴れる。持たないと降る。そういう年。','折りたたみ傘'],
+['お釣りを確認し忘れる。受け取ったらその場で確認。','小銭入れ'],
+['スマホの画面が指紋だらけ。拭けば運気も少し上がる。','画面クリーナー'],
+['食べたい物が決まらない。結局いつもの店に行く。','メニュー表'],
+['目覚ましを止めた記憶がない。音量を見直せ。','目覚まし時計'],
+['靴の中に小石が入る。出発前に靴を逆さにせよ。','スニーカー'],
+['レジで小銭を探す。後ろの人に焦らされるな。','小銭入れ'],
+['予定を詰め込みすぎる。空白の時間を確保せよ。','白い手帳'],
+['話の途中で何を言うか忘れる。水を飲んで仕切り直せ。','水筒'],
+['いつもの道で迷う。地図を開く勇気を持て。','地図'],
+['テレビのリモコンが消える。だいたい座席の隙間。','リモコンカバー'],
+['冷たい飲み物をこぼす。テーブルに注意。','コースター'],
+['洗濯機を回したまま忘れる。終了音を聞け。','洗濯ネット'],
+['買ったのに使わない物が増える。購入前に三秒考えろ。','メモ帳'],
+['靴下が片方だけ行方不明。捜索願は受理されない。','予備の靴下'],
+['信号ほぼ赤な1年どんまい。青色のパンツが吉。','青色のパンツ'],
+['財布の中身が風通し良好。レシートだけは満員。','小さな貯金箱'],
+['寝ても寝ても眠い。布団との交渉は長引く。','目覚まし時計'],
+['何をしても微妙に裏目。今日は早めに帰宅せよ。','お守り'],
+['買った物を置き忘れる。手に持っているか確認。','買い物袋'],
+['運が迷子になる。交番に届けても見つからない。','地図'],
+['スマホの充電が残り1%。コンセントが遠い。','充電ケーブル'],
+['食べようとした瞬間に電話。食事は冷めても待っている。','箸'],
+['なぜか靴が濡れる。水たまりを避ける気持ちが大事。','替えの靴下'],
+['何かを忘れた気がする。だいたい何かを忘れている。','メモ帳'],
+['信号が全部赤に見える。心の余裕を持て。','青いハンカチ'],
+['今年は静かに過ごせ。派手な行動は来年に持ち越し。','耳栓'],
+['運勢は圏外。水晶玉も再起動を求めている。','スマホ充電器']
+];
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+let all=[];for(const sign of signs)for(const blood of bloods)for(const gender of genders){let key=sign+'|'+blood+'|'+gender;all.push({sign,blood,gender,key,seed:hash(key+'|BURUGON-2027')})}
+all.sort((a,b)=>a.seed-b.seed);
+const entries=all.map((x,i)=>({...x,rank:i+1,fortune:prophecies[i%prophecies.length]}));
+const lookup=new Map(entries.map(x=>[x.key,x]));
+const $=id=>document.getElementById(id);
+for(const s of signs){const o=document.createElement('option');o.value=o.textContent=s;$('sign').appendChild(o)}
+function rankMessage(n){return n<=3?'大吉：水晶玉が異常発光しています。':n<=20?'吉：何かとツイている気配。':n<=50?'中吉：ほどほどに期待せよ。':n<=75?'小吉：油断すると靴下が消える。':n<=93?'凶：無理せず慎重に過ごせ。':'大凶：水晶玉が目をそらしました。'}
+function showResult(e){$('resultRank').textContent=e.rank;$('resultRank').className='rank'+(e.rank>=94?' bad':'');$('resultIdentity').textContent=e.sign+' ／ '+e.blood+' ／ '+e.gender;$('rankMessage').textContent=rankMessage(e.rank);$('fortune').textContent=e.fortune[0];$('lucky').textContent=e.fortune[1];$('result').classList.remove('hidden');$('result').scrollIntoView({behavior:'smooth',block:'start'})}
+$('cast').addEventListener('click',()=>{let {value:sign}=$('sign'),{value:blood}=$('blood'),{value:gender}=$('gender');if(!sign||!blood||!gender){alert('星座・血液型・性別をすべて選んでください。');return}let e=lookup.get(sign+'|'+blood+'|'+gender);$('ritual').classList.remove('hidden');let n=3;$('count').textContent=n;let timer=setInterval(()=>{n--;if(n>0)$('count').textContent=n;else{clearInterval(timer);$('count').textContent='運命、開示。';setTimeout(()=>{$('ritual').classList.add('hidden');showResult(e)},650)}},850)});
+$('again').addEventListener('click',()=>{$('result').classList.add('hidden');$('entryForm').scrollIntoView({behavior:'smooth',block:'start'})});
+$('share').addEventListener('click',async()=>{let text='【2027年 ぶるごんの勝手に占い】\n'+$('resultIdentity').textContent+'\n'+$('resultRank').textContent+'位\n'+$('rankMessage').textContent+'\n神のお告げ：'+$('fortune').textContent+'\nラッキーアイテム：'+$('lucky').textContent;try{if(navigator.share)await navigator.share({title:'ぶるごんの勝手に占い',text});else{await navigator.clipboard.writeText(text);alert('占い結果をコピーしたぞ！')}}catch(e){}});
+function render(){let q=$('filter').value.trim().toLowerCase();let list=entries.filter(e=>(e.sign+e.blood+e.gender).toLowerCase().includes(q));$('ranking').replaceChildren();for(const e of list){let row=document.createElement('div');row.className='entry';let rank=document.createElement('b');rank.textContent=e.rank+'位';let body=document.createElement('div');body.style.flex='1';body.textContent=e.sign+' '+e.blood+' '+e.gender;let desc=document.createElement('small');desc.textContent=e.fortune[0];desc.style.display='block';body.appendChild(desc);row.append(rank,body);$('ranking').appendChild(row)}if(!list.length)$('ranking').textContent='該当する運命は見つかりません。'}
+$('filter').addEventListener('input',render);render();
+if(entries.length!==96||new Set(entries.map(e=>e.key)).size!==96)console.error('96通りのデータ検査に失敗');
+})();
+</script>
+</body>
+</html>
