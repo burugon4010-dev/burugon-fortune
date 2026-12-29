@@ -54,11 +54,17 @@ footer{text-align:center;color:#bda9ca;font-size:11px;line-height:1.7;margin-top
 </div>
 <button class="mainbtn" id="share">この運命を世に知らしめる</button>
 <button class="secondary" id="again">もう一度占い直す</button>
-</section>
-<section class="panel">
+<button class="secondary" id="toggleRanking">ランキングを見る</button>
+
+<section class="panel hidden" id="rankingPanel">
+
 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b class="gold">◆ 全96位・運命ランキング</b><span class="tag">順位固定</span></div>
+
 <input id="filter" placeholder="星座・血液型・性別で検索" aria-label="ランキング検索">
+
 <div id="ranking" style="margin-top:10px"></div>
+
+</section>
 </section>
 <footer>BURUGON ORACLE · 2027<br>※娯楽目的の占いです。重要な判断は占いに委ねないでください。</footer>
 </main>
@@ -179,7 +185,15 @@ $('cast').addEventListener('click',()=>{let {value:sign}=$('sign'),{value:blood}
 $('again').addEventListener('click',()=>{$('result').classList.add('hidden');$('entryForm').scrollIntoView({behavior:'smooth',block:'start'})});
 $('share').addEventListener('click',async()=>{let text='【2027年 ぶるごんの勝手に占い】\n'+$('resultIdentity').textContent+'\n'+$('resultRank').textContent+'位\n'+$('rankMessage').textContent+'\n神のお告げ：'+$('fortune').textContent+'\nラッキーアイテム：'+$('lucky').textContent;try{if(navigator.share)await navigator.share({title:'ぶるごんの勝手に占い',text});else{await navigator.clipboard.writeText(text);alert('占い結果をコピーしたぞ！')}}catch(e){}});
 function render(){let q=$('filter').value.trim().toLowerCase();let list=entries.filter(e=>(e.sign+e.blood+e.gender).toLowerCase().includes(q));$('ranking').replaceChildren();for(const e of list){let row=document.createElement('div');row.className='entry';let rank=document.createElement('b');rank.textContent=e.rank+'位';let body=document.createElement('div');body.style.flex='1';body.textContent=e.sign+' '+e.blood+' '+e.gender;let desc=document.createElement('small');desc.textContent=e.fortune[0];desc.style.display='block';body.appendChild(desc);row.append(rank,body);$('ranking').appendChild(row)}if(!list.length)$('ranking').textContent='該当する運命は見つかりません。'}
-$('filter').addEventListener('input',render);render();
+$('filter').addEventListener('input',render);
+$('toggleRanking').addEventListener('click',()=>{
+const panel=$('rankingPanel');
+const isHidden=panel.classList.toggle('hidden');
+$('toggleRanking').textContent=isHidden?'ランキングを見る':'ランキングを閉じる';
+$('toggleRanking').setAttribute('aria-expanded',String(!isHidden));
+if(!isHidden)panel.scrollIntoView({behavior:'smooth',block:'start'});
+});
+render();
 if(entries.length!==96||new Set(entries.map(e=>e.key)).size!==96)console.error('96通りのデータ検査に失敗');
 })();
 </script>
